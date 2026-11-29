@@ -2,6 +2,8 @@
 
 **Escape the Reaper.** A Halloween-themed grade-rescue planner for university students.
 
+**▶ Live demo: [deadline-reaper.vercel.app](https://deadline-reaper.vercel.app/)** (click **Load sample course** to see every feature at once)
+
 Tell it how your course is graded, what you've scored so far, and the grade you want. Deadline Reaper works out exactly what you still need, whether the target is still possible, and where extra effort pays off most.
 
 > _Screenshot: add `docs/screenshot.png` here._
