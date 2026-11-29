@@ -105,3 +105,31 @@
   font-size: 0.8rem;
   margin-top: 2px;
 }
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: auto;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.sampleBtn {
+  background: none;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+.sampleBtn:hover {
+  background: var(--color-accent);
+  color: #000;
+}

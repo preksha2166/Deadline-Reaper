@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import type { Course, Category, Item, CompletedItem, RemainingItem } from '../types';
 import { loadCourses, saveCourses } from '../lib/storage';
+import { buildSampleCourse } from '../lib/sampleCourse';
 
 function uuid(): string {
   return crypto.randomUUID();
@@ -28,6 +29,8 @@ export interface UseCourses {
   updateItem: (courseId: string, catId: string, itemId: string, patch: Partial<CompletedItem & RemainingItem>) => void;
   deleteItem: (courseId: string, catId: string, itemId: string) => void;
   setTargetGrade: (courseId: string, value: number) => string | null;
+  /** Adds the product.md example course and returns its id. */
+  addSampleCourse: () => string;
 }
 
 export function useCourses(): UseCourses {
@@ -136,6 +139,12 @@ export function useCourses(): UseCourses {
     return null;
   }, [courses, update]);
 
+  const addSampleCourse = useCallback((): string => {
+    const course = buildSampleCourse(new Date(), uuid);
+    update([...courses, course]);
+    return course.id;
+  }, [courses, update]);
+
   return {
     courses,
     addCourse,
@@ -149,5 +158,6 @@ export function useCourses(): UseCourses {
     updateItem,
     deleteItem,
     setTargetGrade,
+    addSampleCourse,
   };
 }

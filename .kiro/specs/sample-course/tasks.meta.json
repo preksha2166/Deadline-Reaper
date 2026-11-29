@@ -1,0 +1,60 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Implement `buildSampleCourse` in `src/lib/sampleCourse.ts`": [
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922904604
+      },
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922907008
+      },
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922935583
+      }
+    ],
+    "2. Unit tests `src/lib/sampleCourse.test.ts`": [
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922904675
+      },
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922937998
+      }
+    ],
+    "3. Add `addSampleCourse(): string` to `useCourses`": [
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922904744
+      },
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922940007
+      }
+    ],
+    "4. \"Load sample course\" button": [
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922904799
+      }
+    ],
+    "5. Final check": [
+      {
+        "executionId": "1d0dff40-1607-47fa-8bd6-4cc2d705004e",
+        "chatSessionId": "sess_91b4c847-38d3-462e-ab30-f94b02610fe5",
+        "timestamp": 1795922904853
+      }
+    ]
+  }
+}

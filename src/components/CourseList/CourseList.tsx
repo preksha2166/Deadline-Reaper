@@ -8,9 +8,10 @@ interface Props {
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
   onAdd: (name: string) => string | null;
+  onLoadSample?: () => void;
 }
 
-export default function CourseList({ courses, selectedId, onSelect, onDelete, onAdd }: Props) {
+export default function CourseList({ courses, selectedId, onSelect, onDelete, onAdd, onLoadSample }: Props) {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -48,6 +49,14 @@ export default function CourseList({ courses, selectedId, onSelect, onDelete, on
           </li>
         ))}
       </ul>
+      {courses.length === 0 && onLoadSample && (
+        <div className={styles.emptyState}>
+          <p className={styles.emptyText}>No courses yet. Try the example:</p>
+          <button type="button" className={styles.sampleBtn} onClick={onLoadSample}>
+            Load sample course
+          </button>
+        </div>
+      )}
       <form className={styles.addForm} onSubmit={handleAdd}>
         <label htmlFor="new-course-name" className="sr-only">New course name</label>
         <input

@@ -33,6 +33,10 @@ export default function App() {
     return err;
   }
 
+  function handleLoadSample() {
+    setSelectedId(actions.addSampleCourse());
+  }
+
   return (
     <div style={appStyle}>
       <CourseList
@@ -41,6 +45,7 @@ export default function App() {
         onSelect={setSelectedId}
         onDelete={handleDelete}
         onAdd={handleAdd}
+        onLoadSample={handleLoadSample}
       />
       <CourseEditor course={selectedCourse} actions={actions} />
     </div>
