@@ -89,17 +89,18 @@ function AddItemForm({ courseId, catId, actions }: {
       </div>
       {mode === 'completed' ? (
         <div className={styles.formRow}>
-          <label className={styles.formLabel}>Score</label>
-          <input className={styles.itemSmall} type="number" min={0} step={0.01} value={score} onChange={e => setScore(e.target.value)} placeholder="Score" required />
-          <span className={styles.formLabel}>/</span>
-          <input className={styles.itemSmall} type="number" min={0} step={0.01} value={max} onChange={e => setMax(e.target.value)} placeholder="Max" required />
+          <label htmlFor={`item-score-${catId}`} className={styles.formLabel}>Score</label>
+          <input id={`item-score-${catId}`} className={styles.itemSmall} type="number" min={0} step={0.01} value={score} onChange={e => setScore(e.target.value)} placeholder="Score" required />
+          <span className={styles.formLabel} aria-hidden="true">/</span>
+          <label htmlFor={`item-max-${catId}`} className="sr-only">Max score</label>
+          <input id={`item-max-${catId}`} className={styles.itemSmall} type="number" min={0} step={0.01} value={max} onChange={e => setMax(e.target.value)} placeholder="Max" required />
         </div>
       ) : (
         <div className={styles.formRow}>
-          <label className={styles.formLabel}>Due</label>
-          <input className={styles.itemInput} type="date" value={dueDate} onChange={e => setDueDate(e.target.value)} required />
-          <label className={styles.formLabel}>Max</label>
-          <input className={styles.itemSmall} type="number" min={0} step={0.01} value={max} onChange={e => setMax(e.target.value)} placeholder="100" />
+          <label htmlFor={`item-due-${catId}`} className={styles.formLabel}>Due</label>
+          <input id={`item-due-${catId}`} className={styles.itemInput} type="date" value={dueDate} onChange={e => setDueDate(e.target.value)} required />
+          <label htmlFor={`item-max-${catId}`} className={styles.formLabel}>Max</label>
+          <input id={`item-max-${catId}`} className={styles.itemSmall} type="number" min={0} step={0.01} value={max} onChange={e => setMax(e.target.value)} placeholder="100" />
         </div>
       )}
       {error && <p className={styles.error} role="alert">{error}</p>}
