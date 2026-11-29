@@ -1,0 +1,104 @@
+.panel {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-border);
+  background: var(--color-bg-panel);
+}
+
+.icon {
+  font-size: 1.1rem;
+}
+
+.name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.meta {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.urgency {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.calm {
+  border-left-color: var(--color-safe);
+}
+.calm .urgency {
+  color: var(--color-safe);
+}
+
+.near {
+  border-left-color: var(--color-warning);
+}
+.near .urgency {
+  color: var(--color-warning);
+}
+
+.imminent,
+.overdue {
+  border-left-color: var(--color-at-risk);
+  background: var(--color-at-risk-bg);
+}
+.imminent .urgency,
+.overdue .urgency {
+  color: var(--color-at-risk);
+}
+
+.imminent {
+  box-shadow: 0 0 10px -2px var(--color-at-risk);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}

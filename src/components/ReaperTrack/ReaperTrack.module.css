@@ -1,0 +1,79 @@
+.wrap {
+  background: linear-gradient(180deg, var(--color-bg-panel), var(--color-bg-card));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.track {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.student {
+  font-size: 1.8rem;
+  line-height: 1;
+  padding-bottom: 4px;
+}
+
+.lane {
+  position: relative;
+  flex: 1;
+  height: 56px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  border-bottom: 2px dashed var(--color-border);
+}
+
+.slot {
+  height: 6px;
+  margin: 0 30%;
+  border-radius: 3px;
+  background: var(--color-border);
+  opacity: 0.6;
+}
+
+/* --slot is 0..4; each slot is 20% of the lane, centered. */
+.reaper {
+  position: absolute;
+  bottom: 4px;
+  left: calc((var(--slot) * 20% + 10%) - 20px);
+  transition: left 600ms ease-in-out;
+  filter: drop-shadow(0 0 6px hsl(272, 80%, 40%));
+}
+
+.danger .reaper {
+  filter: drop-shadow(0 0 8px var(--color-at-risk));
+  animation: loom 1.6s ease-in-out infinite;
+}
+
+@keyframes loom {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.message {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.danger .message {
+  color: var(--color-at-risk);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaper {
+    transition: none;
+  }
+  .danger .reaper {
+    animation: none;
+  }
+}

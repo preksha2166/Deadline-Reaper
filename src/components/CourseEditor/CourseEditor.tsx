@@ -1,9 +1,15 @@
 import type { Course } from '../../types';
 import type { UseCourses } from '../../hooks/useCourses';
+import { useNow } from '../../hooks/useNow';
 import { calcGrades } from '../../lib/grades';
+import { reaperDistance } from '../../lib/reaperClock';
 import TargetInput from '../TargetInput/TargetInput';
 import CategoryEditor from '../CategoryEditor/CategoryEditor';
 import ResultsPanel from '../ResultsPanel/ResultsPanel';
+import ReaperTrack from '../ReaperTrack/ReaperTrack';
+import ReaperClock from '../ReaperClock/ReaperClock';
+import StrategyPanel from '../StrategyPanel/StrategyPanel';
+import PracticePlan from '../PracticePlan/PracticePlan';
 import styles from './CourseEditor.module.css';
 
 interface Props {
@@ -12,6 +18,8 @@ interface Props {
 }
 
 export default function CourseEditor({ course, actions }: Props) {
+  const now = useNow();
+
   if (!course) {
     return <div className={styles.empty}>The reaper is waiting…</div>;
   }
@@ -27,7 +35,11 @@ export default function CourseEditor({ course, actions }: Props) {
           onChange={v => actions.setTargetGrade(course.id, v)}
         />
       </header>
-      <ResultsPanel result={result} course={course} />
+      <ReaperTrack distance={reaperDistance(course, result, now)} />
+      <div className={styles.row}>
+        <ResultsPanel result={result} course={course} />
+        <ReaperClock course={course} now={now} />
+      </div>
       <CategoryEditor
         course={course}
         actions={{
@@ -39,6 +51,10 @@ export default function CourseEditor({ course, actions }: Props) {
           deleteItem: actions.deleteItem,
         }}
       />
+      <div className={styles.row}>
+        <StrategyPanel course={course} />
+        <PracticePlan course={course} now={now} />
+      </div>
     </article>
   );
 }

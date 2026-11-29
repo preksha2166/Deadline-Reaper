@@ -5,36 +5,25 @@ function getItemMax(item: { max?: number }): number {
   return item.max ?? 100;
 }
 
-export function calcGrades(course: Course, targetGrade: number): GradeResult {
+/** One weighted unit of the final grade. Exported so other lib modules reuse the same weighting. */
+export interface ItemEntry {
+  categoryId: string;
+  itemId: string;
+  isCompleted: boolean;
+  score: number;
+  max: number;
+  itemWeight: number; // share of final grade (0-100)
+}
+
+/**
+ * Steps 1-2 of the grade algorithm: normalize category weights and compute
+ * Item_Weight for every item. Returns null when all weights are zero.
+ * A category with no items counts as a single remaining unit (id `${cat.id}__empty`).
+ */
+export function buildItemEntries(course: Course): ItemEntry[] | null {
   const categories = course.categories;
-
-  // Step 1: Normalize weights
   const totalWeight = categories.reduce((s, c) => s + (c.weight > 0 ? c.weight : 0), 0);
-
-  if (totalWeight === 0) {
-    // All weights zero — cannot calculate
-    return {
-      earnedPoints: 0,
-      completedWeight: 0,
-      remainingWeight: 100,
-      currentGrade: null,
-      maxAchievable: 0,
-      requiredAverage: null,
-      verdict: 'Doomed',
-      perItemRequired: [],
-    };
-  }
-
-  // Step 2: Compute Item_Weight for each item in each category
-  // A category with no items counts as a single remaining unit carrying nw(cat)
-  interface ItemEntry {
-    categoryId: string;
-    itemId: string;
-    isCompleted: boolean;
-    score: number;
-    max: number;
-    itemWeight: number; // share of final grade (0-100)
-  }
+  if (totalWeight === 0) return null;
 
   const entries: ItemEntry[] = [];
 
@@ -43,7 +32,6 @@ export function calcGrades(course: Course, targetGrade: number): GradeResult {
     const nw = cat.weight / totalWeight; // normalized weight (0-1)
 
     if (cat.items.length === 0) {
-      // Treat as single remaining unit
       entries.push({
         categoryId: cat.id,
         itemId: cat.id + '__empty',
@@ -56,12 +44,10 @@ export function calcGrades(course: Course, targetGrade: number): GradeResult {
     }
 
     const sumMax = cat.items.reduce((s, item) => s + getItemMax(item), 0);
-    // If sumMax is 0, treat each item equally (shouldn't happen with valid data, but guard)
-    const divisor = sumMax > 0 ? sumMax : cat.items.length;
 
     for (const item of cat.items) {
       const itemMax = getItemMax(item);
-      const share = sumMax > 0 ? itemMax / divisor : 1 / cat.items.length;
+      const share = sumMax > 0 ? itemMax / sumMax : 1 / cat.items.length;
       const itemWeight = nw * share * 100;
 
       if (isCompletedItem(item)) {
@@ -84,6 +70,26 @@ export function calcGrades(course: Course, targetGrade: number): GradeResult {
         });
       }
     }
+  }
+
+  return entries;
+}
+
+export function calcGrades(course: Course, targetGrade: number): GradeResult {
+  const entries = buildItemEntries(course);
+
+  if (entries === null) {
+    // All weights zero — cannot calculate
+    return {
+      earnedPoints: 0,
+      completedWeight: 0,
+      remainingWeight: 100,
+      currentGrade: null,
+      maxAchievable: 0,
+      requiredAverage: null,
+      verdict: 'Doomed',
+      perItemRequired: [],
+    };
   }
 
   // Step 3: Earned_Points
