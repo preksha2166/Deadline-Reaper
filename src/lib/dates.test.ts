@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addDays, daysBetween, parseLocalDay } from './dates';
+import { addDays, daysBetween, formatDay, parseLocalDay } from './dates';
 
 describe('parseLocalDay', () => {
   it('reads a date-only string as that local calendar day (not UTC midnight)', () => {
@@ -59,5 +59,18 @@ describe('addDays', () => {
   it('lands on the next calendar day across a DST change', () => {
     expect(addDays({ y: 2026, m: 2, d: 7 }, 1)).toEqual({ y: 2026, m: 2, d: 8 });
     expect(addDays({ y: 2026, m: 10, d: 1 }, 1)).toEqual({ y: 2026, m: 10, d: 2 });
+  });
+});
+
+describe('formatDay', () => {
+  it('zero-pads month and day', () => {
+    expect(formatDay({ y: 2026, m: 0, d: 5 })).toBe('2026-01-05');
+    expect(formatDay({ y: 2026, m: 11, d: 31 })).toBe('2026-12-31');
+  });
+
+  it('round-trips with parseLocalDay', () => {
+    for (const iso of ['2026-01-01', '2026-03-08', '2028-02-29', '2026-12-31']) {
+      expect(formatDay(parseLocalDay(iso)!)).toBe(iso);
+    }
   });
 });
