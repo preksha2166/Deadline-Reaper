@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseLocalDay } from './dates';
+import { addDays, daysBetween, parseLocalDay } from './dates';
 
 describe('parseLocalDay', () => {
   it('reads a date-only string as that local calendar day (not UTC midnight)', () => {
@@ -24,5 +24,40 @@ describe('parseLocalDay', () => {
   it('returns null for unparseable input', () => {
     expect(parseLocalDay('')).toBeNull();
     expect(parseLocalDay('next friday')).toBeNull();
+  });
+});
+
+describe('daysBetween', () => {
+  it('counts whole days, negative when b is earlier', () => {
+    expect(daysBetween({ y: 2026, m: 11, d: 1 }, { y: 2026, m: 11, d: 11 })).toBe(10);
+    expect(daysBetween({ y: 2026, m: 11, d: 11 }, { y: 2026, m: 11, d: 1 })).toBe(-10);
+    expect(daysBetween({ y: 2026, m: 11, d: 1 }, { y: 2026, m: 11, d: 1 })).toBe(0);
+  });
+
+  it('crosses month and year boundaries', () => {
+    expect(daysBetween({ y: 2026, m: 11, d: 31 }, { y: 2027, m: 0, d: 1 })).toBe(1);
+    expect(daysBetween({ y: 2028, m: 1, d: 28 }, { y: 2028, m: 2, d: 1 })).toBe(2);
+  });
+
+  it('is not thrown off by DST changes', () => {
+    // US DST: 8 Mar 2026 (spring forward) and 1 Nov 2026 (fall back)
+    expect(daysBetween({ y: 2026, m: 2, d: 7 }, { y: 2026, m: 2, d: 9 })).toBe(2);
+    expect(daysBetween({ y: 2026, m: 9, d: 31 }, { y: 2026, m: 10, d: 2 })).toBe(2);
+  });
+});
+
+describe('addDays', () => {
+  it('rolls over months and years', () => {
+    expect(addDays({ y: 2026, m: 11, d: 30 }, 3)).toEqual({ y: 2027, m: 0, d: 2 });
+    expect(addDays({ y: 2026, m: 0, d: 31 }, 1)).toEqual({ y: 2026, m: 1, d: 1 });
+  });
+
+  it('goes backwards with a negative n', () => {
+    expect(addDays({ y: 2027, m: 0, d: 1 }, -1)).toEqual({ y: 2026, m: 11, d: 31 });
+  });
+
+  it('lands on the next calendar day across a DST change', () => {
+    expect(addDays({ y: 2026, m: 2, d: 7 }, 1)).toEqual({ y: 2026, m: 2, d: 8 });
+    expect(addDays({ y: 2026, m: 10, d: 1 }, 1)).toEqual({ y: 2026, m: 10, d: 2 });
   });
 });
