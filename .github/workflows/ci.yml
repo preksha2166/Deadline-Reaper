@@ -8,6 +8,14 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # dates.ts reads date-only strings as local days, so test away from UTC too
+        tz: [UTC, America/Los_Angeles]
+    name: check (TZ=${{ matrix.tz }})
+    env:
+      TZ: ${{ matrix.tz }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
