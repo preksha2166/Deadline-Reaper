@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addDays, daysBetween, formatDay, parseLocalDay } from './dates';
+import { addDays, daysBetween, deadlineMoment, formatDay, parseLocalDay } from './dates';
 
 describe('parseLocalDay', () => {
   it('reads a date-only string as that local calendar day (not UTC midnight)', () => {
@@ -72,5 +72,25 @@ describe('formatDay', () => {
     for (const iso of ['2026-01-01', '2026-03-08', '2028-02-29', '2026-12-31']) {
       expect(formatDay(parseLocalDay(iso)!)).toBe(iso);
     }
+  });
+});
+
+describe('deadlineMoment', () => {
+  it('treats a date-only due date as the end of that local day', () => {
+    const m = deadlineMoment('2026-12-01')!;
+    expect(m.getFullYear()).toBe(2026);
+    expect(m.getMonth()).toBe(11);
+    expect(m.getDate()).toBe(1);
+    expect([m.getHours(), m.getMinutes(), m.getSeconds(), m.getMilliseconds()]).toEqual([23, 59, 59, 999]);
+  });
+
+  it('uses a full datetime as-is', () => {
+    expect(deadlineMoment('2026-12-01T09:15:00')!.getTime()).toBe(new Date(2026, 11, 1, 9, 15).getTime());
+    expect(deadlineMoment('2026-12-01T09:15:00Z')!.toISOString()).toBe('2026-12-01T09:15:00.000Z');
+  });
+
+  it('returns null for impossible or unparseable dates', () => {
+    expect(deadlineMoment('2026-02-30')).toBeNull();
+    expect(deadlineMoment('soon')).toBeNull();
   });
 });
