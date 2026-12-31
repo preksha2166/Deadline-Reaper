@@ -1,5 +1,7 @@
 # 💀 Deadline Reaper
 
+[![CI](https://github.com/preksha2166/Deadline-Reaper/actions/workflows/ci.yml/badge.svg)](https://github.com/preksha2166/Deadline-Reaper/actions/workflows/ci.yml)
+
 **Escape the Reaper.** A Halloween-themed grade-rescue planner for university students.
 
 **▶ Live demo: [deadline-reaper.vercel.app](https://deadline-reaper.vercel.app/)** (click **Load sample course** to see every feature at once)
